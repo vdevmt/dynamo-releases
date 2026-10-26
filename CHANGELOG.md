@@ -7,6 +7,76 @@ What changes for whoever uses the program, newest first. Every version is publis
 
 ---
 
+## 1.51.0 — Docker containers, per-tab settings and reorganized menus
+
+**New features**
+- **Business Central Docker containers**: you create them on this computer or on a host in the list
+  and manage the instances they hold. They appear in their host's tab as `BC [container name]`, with
+  the same operations as installed instances (extensions, sessions, configuration, license,
+  symbols). From Development > Container you create, start, stop, restart and remove them; stopping
+  or removing asks for confirmation, and removal also deletes the container's data. The functions
+  are **off by default**: turn them on from *File > Preferences > Developer*. While they are off the
+  program does not query Docker on the hosts, and the containers already in the list stay hidden.
+- **Event log for servers and containers too**: it shows the Windows events of an on-premises
+  instance or a container (the Application log and the Business Central Server Admin channel) with
+  level, date and time, ID, source and message. It opens on the last seven days; the period is
+  changed and re-read with "Search", and the list narrows by level, log and text. Nothing changes on
+  online targets.
+- **Tab settings**: the first entry of a tab's right-click menu and of the "Tab" menu. "Appearance"
+  holds the label and color; "Browser" picks a browser and profile just for the links, Web client,
+  Admin center and online sign-in of that tab ("Use global settings" is on by default). The choice
+  stays on the computer and does not travel with the exported list.
+- **Browser for links**: in *File > Preferences > Browser* you choose which of the installed browsers
+  opens the Web client, the Admin center, links and online sign-in; for Chrome, Edge, Brave, Vivaldi,
+  Chromium and Firefox you also choose the profile. By default the Windows default browser is
+  followed.
+- **Publish from a folder to online environments: only what is newer**: without ForceSync, the apps
+  in the folder whose version is equal to or older than the installed one end at once as "Skipped",
+  with the reason, without waiting for Business Central to answer. You can point at the folder
+  holding all the environment's apps and update only the new ones; with ForceSync everything is sent.
+
+**Improvements**
+- **Open Web client** opens straight on the default company, with no window: the company is asked
+  only the first time (or never, with a single company) and the one chosen becomes the default. In
+  the company list a star marks the default and the new "Open" button (or a double click on the row)
+  enters another company, making it the new default.
+- A **double click on a target** opens the Web client instead of the information card, which stays
+  in the menu and the right-click menu.
+- **Menus organized by object**: "Tab" holds everything about the tab, "Target" (formerly
+  "Environment") everything about the rows, and the preferences are in "File". The "Status" and
+  "Tools" menus are gone, and a few entries were renamed: "Settings" is now "Preferences", "Local
+  history" is now "Application log" and "Refresh list" is now "Refresh target list". All functions
+  are still available.
+- **Dependent apps when publishing**: when an app is not published, the ones that depend on it are
+  attempted anyway (if the prerequisite is really missing, Business Central says so). In the publish
+  window, with more than one app, the new "Skip apps that depend on one that was not published"
+  checkbox brings the skip back. It applies to online and on-premises environments.
+- When Docker is not accessible the container list says so; **Error and Warning** have distinct
+  colors.
+
+**Fixes**
+- **Start, Stop and Restart no longer hang**: while the operation runs, the service state is checked
+  every minute, and if it shows stopped (or still running, for a stop) on two checks in a row the
+  operation is interrupted and the queue row ends with a message saying so.
+- **Recreated or restored online environments**: under the same name, operations no longer fail with
+  "The specified company id doesn't exist"; the company to use is checked at every start and fixed
+  automatically.
+
+**More care on production systems**
+- The confirmations for creating, copying, restoring an online environment and changing its update
+  window default to "No" and name the tenant by its identifier, not just the tab label.
+  Confirmations about a container show its name; starting an instance in a stopped container warns
+  that the container is started.
+- "Retry" asks for confirmation again also for data upgrade, license import, AppSource installation
+  and publications that remove previous versions.
+- Uninstalling an on-premises extension says it applies to every tenant of the instance, and
+  republishing the same version (ForceSync) stops, touching nothing, on an instance with more than
+  one tenant.
+- More executable file types in links (such as `.cpl` and `.msc`) ask for confirmation before
+  opening.
+
+---
+
 ## 1.50.0 — Notes tab, export by tab, and a local history with every step
 
 **New features**

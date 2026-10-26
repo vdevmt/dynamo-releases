@@ -28,7 +28,7 @@ leggere con calma.
 | Operazioni sugli ambienti (copia, ripristino, finestra) | — | ✔ |
 | Operazioni pianificate (finestra, prossimo aggiornamento) | — | ✔ |
 | Catalogo AppSource (installa e aggiorna app del marketplace) | — | ✔ |
-| Cronologia locale delle operazioni lanciate da questo computer | ✔ | ✔ |
+| Log applicazione delle operazioni lanciate da questo computer | ✔ | ✔ |
 
 ![DYNAMO su un server locale: le istanze di servizio con il loro stato, e sotto la coda delle attività](assets/dynamo-demo-onprem.png)
 
@@ -99,7 +99,7 @@ scarica l'installer della propria lingua, si verifica contro l'impronta pubblica
 si avvia; DYNAMO si chiude perché possa sostituire i file in uso, esattamente come lanciando a
 mano il nuovo installer.
 
-Se controlla si imposta in *Impostazioni > Aggiornamenti*, «Verifica automaticamente gli
+Se controlla si imposta in *Preferenze > Aggiornamenti*, «Verifica automaticamente gli
 aggiornamenti» — attiva di default, controlla a ogni apertura. Disattivandola resta solo il
 controllo a richiesta, la scelta giusta su un server dove le connessioni in uscita sono vietate
 per policy.
@@ -112,7 +112,7 @@ per policy.
 Windows 10/11, oppure Windows Server 2016 o successivo, x64. Il programma parte con i diritti di
 chi lo lancia e **non** chiede conferma a UAC. I diritti di amministratore servono solo per le
 istanze Business Central installate su quello stesso computer; dove servono e non ci sono, i comandi
-restano spenti e la barra di stato lo dice, quindi niente fallisce a metà lavoro. Con *Strumenti >
+restano spenti e la barra di stato lo dice, quindi niente fallisce a metà lavoro. Con *File >
 Riavvia come amministratore* si riparte con i diritti. Lavorare su server remoti o online non
 richiede nulla di tutto questo.
 
@@ -134,7 +134,7 @@ L'elenco parte **vuoto**. Se Business Central è installato sul computer stesso,
 dalla scheda **localhost** con le istanze trovate, e a ogni avvio la scheda si allinea da sola a
 quelle installate.
 
-Le schede si creano da *Strumenti > Aggiungi scheda*, o dal primo pulsante della barra: si scrive
+Le schede si creano da *Scheda > Aggiungi scheda*, o dal primo pulsante della barra: si scrive
 l'etichetta e si sceglie il tipo.
 
 - **Locale**: si indica il nome del server e i servizi Business Central installati su di esso
@@ -176,7 +176,7 @@ una cache cifrata dentro il tuo profilo Windows.
 
 ### Servizi e stato
 
-*Verifica stato* è una prova di **sola lettura**: dice, destinazione per destinazione, se il
+*Verifica connessione* è una prova di **sola lettura**: dice, destinazione per destinazione, se il
 servizio risponde e se l'account è autorizzato a lavorarci. È da usare per prima — non cambia nulla.
 
 *Avvia*, *Arresta* e *Riavvia* agiscono su tutte le righe evidenziate; *Riavvia* salta quelle non in
@@ -197,16 +197,20 @@ esecuzione. Sulle schede online sono spenti: non c'è un servizio da comandare.
   ambiente online, quali estensioni ci si stanno distribuendo. Entrambe si cliccano e aprono
   l'elenco completo o il registro eventi. Se un valore non si legge la riga dice *non disponibile*
   e perché: non mostra mai zero.
-- **Apri web client** — apre l'ambiente o l'istanza nel browser predefinito, sulla company che
-  scegli, così non compare la selezione company di Business Central. La company scelta l'ultima
-  volta su quella destinazione torna selezionata, in cima all'elenco con la stella; con una sola
-  company si apre diretto. Su un server
-  la domanda arriva solo dove il servizio non dichiara già una company predefinita.
+- **Apri web client** — apre l'ambiente o l'istanza nel browser predefinito, sulla company
+  predefinita della destinazione, così non compare la selezione company di Business Central. Chiede
+  quale company solo la prima volta, e quella scelta diventa la predefinita; con una sola company si
+  apre diretto. Su un server che dichiara già una company predefinita, apre su quella.
 - **Configurazione per VS Code** — produce la configurazione da incollare in `launch.json` per
   sviluppare su quella destinazione, con i valori letti dal servizio. Da *Sessioni attive* si
   ottiene anche la configurazione di tipo attach della sessione evidenziata, pronta all'uso.
-- **Elenco company** — nome, nome visualizzato e identificativo delle company, copiabili.
+- **Elenco company** — nome, nome visualizzato e identificativo delle company, copiabili. Una stella segna la company predefinita; **Apri** entra su un'altra company e la rende la predefinita.
 - **Sessioni attive** — chi è collegato, con la possibilità di chiudere una sessione.
+- **Registro eventi** — su un'istanza locale o su un container mostra gli eventi di Windows
+  dell'istanza (registro Applicazione e canale Admin di Business Central Server) con livello, data e
+  ora, ID, sorgente e messaggio. Si apre sugli ultimi sette giorni; il periodo si cambia e si rilegge
+  con *Cerca*, e l'elenco si restringe per livello, registro e testo. Sugli ambienti online è il
+  registro dell'ambiente, descritto più sotto. Legge soltanto.
 - **Informazioni licenza** — legge la licenza Business Central di un'istanza locale e ne carica una
   nuova.
 
@@ -238,8 +242,13 @@ dipendenze dichiarate dentro ogni pacchetto. L'ordine si vede prima di confermar
 cambiare** — spostare un'app prima di una da cui dipende produce un avviso ma non blocca, perché
 quella dipendenza potrebbe essere già installata. Ogni app ha una riga sua nella coda, con stato,
 durata ed errore, così ci si può alzare dalla scrivania e al ritorno vedere che cosa è passato. Se
-un'app fallisce le altre proseguono; vengono saltate solo quelle che dipendevano da lei, perché
-fallirebbero comunque.
+un'app fallisce le altre proseguono, comprese quelle che dipendevano da lei: se il prerequisito manca
+davvero lo segnala Business Central. Con la casella *Salta le app che dipendono da una non
+pubblicata* della finestra di pubblicazione, invece, quelle che dipendevano da lei si saltano.
+
+Su un ambiente online, senza ForceSync, le app della cartella la cui versione è uguale o precedente
+a quella installata si chiudono subito come *Saltata*, con il motivo: si può puntare la cartella con
+tutte le app dell'ambiente e aggiornare solo quelle nuove. Con ForceSync si invia tutto.
 
 Online l'installazione può anche attendere la **finestra di aggiornamento** dell'ambiente, oppure il
 suo prossimo aggiornamento minore o maggiore. Un ambiente senza finestra di aggiornamento rifiuta la
@@ -358,6 +367,15 @@ cosa torna e com'è fatto un errore, pronti da incollare nel documento o in Post
 API che le app installate pubblicano su un indirizzo proprio, e ogni elenco si copia intero, con le
 intestazioni di colonna, in un foglio di calcolo.
 
+**Container Docker** — il sottomenu *Sviluppo > Container* crea container di Business Central, su
+questo computer o su un host in elenco, e li avvia, ferma, riavvia e rimuove. Le istanze che contengono
+compaiono nella scheda del loro host come `BC [nome del container]`, con le stesse operazioni delle
+istanze installate: estensioni, sessioni, configurazione, licenza, simboli e registro eventi. Fermare
+o rimuovere un container chiede conferma, nominando il container e l'host, e la rimozione elimina
+anche i suoi dati. Le funzioni dei container sono **spente di partenza**: si abilitano da *File >
+Preferenze > Sviluppatore*. Finché sono spente il programma non interroga Docker sugli host, e i
+container già in elenco restano nascosti fino a quando si riaccendono.
+
 ---
 
 ## La coda delle attività
@@ -394,7 +412,7 @@ riportato **dentro l'attività**, con l'ora e l'identificativo dell'operazione: 
 aprire. Due casi non hanno un motivo da riportare — un pacchetto oltre i 50 MB e un ambiente che non
 è ancora in grado di dirlo — e l'attività lo dichiara invece di lasciare nel dubbio.
 
-*Verifica stato* produce un rapporto voce per voce: una riga per controllo, con esito e causa, e le
+*Verifica connessione* produce un rapporto voce per voce: una riga per controllo, con esito e causa, e le
 righe fallite in evidenza.
 
 ### Aspettare che la destinazione sia pronta
@@ -417,12 +435,12 @@ Il motivo dice **cosa** c'è di mezzo: l'estensione e la versione in distribuzio
 Code o da dentro Business Central non ha un autore registrato, e la riga dice «non registrato» invece
 di indovinare. Una pubblicazione da cartella aspetta come un'operazione sola: ogni app mostra lo
 stesso motivo e lo stesso conto alla rovescia, e partono nell'ordine confermato appena la strada è
-libera. Ogni attesa resta anche nella cronologia locale, con quante volte è stata ricontrollata (vedi
-*Cronologia locale*).
+libera. Ogni attesa resta anche nel log applicazione, con quante volte è stata ricontrollata (vedi
+*Log applicazione*).
 
 Dopo mezz'ora di attesa la riga si chiude *Saltata*, con il motivo scritto, e niente è stato toccato.
 Una distribuzione che Business Central ha lasciato appesa — non chiude mai quelle interrotte — non
-viene più attesa dopo quattro ore; il limite si imposta da *Strumenti > Impostazioni > Esecuzione*,
+viene più attesa dopo quattro ore; il limite si imposta da *File > Preferenze > Esecuzione*,
 «Smetti di attendere una distribuzione dopo (ore)», e con 0 si attende sempre.
 
 Quando a essere in attesa è la riga sbagliata, **Avvia adesso**, il pulsante in fondo alla riga,
@@ -446,9 +464,9 @@ sbagliato.
 
 ---
 
-## Cronologia locale
+## Log applicazione
 
-*Attività > Cronologia locale* è il registro delle manutenzioni fatte **da questo computer**. Ci
+*Attività > Log applicazione* è il registro delle manutenzioni fatte **da questo computer**. Ci
 entra solo ciò che modifica un'istanza o un ambiente — avvio, arresto e riavvio, pubblicazione,
 installazione, disinstallazione, sincronizzazione, aggiornamento dei dati, import della licenza,
 modifica della configurazione, chiusura di una sessione, e creazione, copia, rinomina, eliminazione e
@@ -468,9 +486,9 @@ il registro; le colonne si ordinano con un clic, e l'elenco si restringe per tes
 mese.
 
 Non è il registro eventi dell'ambiente: quello è ciò che Business Central ha registrato sull'ambiente,
-questa è la cronologia di ciò che hai fatto da qui. Resta su questa macchina e non viene inviata da
-nessuna parte. Un file al mese, si tengono gli ultimi dodici, e da *Strumenti > Impostazioni >
-Cronologia locale* si spegne. Il valore di una chiave di configurazione che ha «Password» o «Secret»
+questo è il log di ciò che hai fatto da qui. Resta su questa macchina e non viene inviato da
+nessuna parte. Un file al mese, si tengono gli ultimi dodici, e da *File > Preferenze >
+Log applicazione* si spegne. Il valore di una chiave di configurazione che ha «Password» o «Secret»
 nel nome non viene mai registrato.
 
 ---
@@ -507,7 +525,7 @@ accodate.
 | Dettaglio degli errori imprevisti (si tengono i più recenti) | `%APPDATA%\Dynamo\errors.log` |
 | Registro delle manutenzioni su istanze e ambienti (un file al mese, ultimi dodici) | `%APPDATA%\Dynamo\history\` |
 
-*Strumenti > Impostazioni* mostra il percorso della cartella e la apre: è quella da copiare per un backup
+*File > Preferenze* mostra il percorso della cartella e la apre: è quella da copiare per un backup
 o per portare la configurazione su un'altra macchina.
 
 Sono **due file di proposito**. L'elenco si esporta e si scambia; le preferenze sono di chi usa la
@@ -515,9 +533,29 @@ macchina — così importare l'elenco di un collega non porta via la propria con
 
 ---
 
+## Browser
+
+Il Web client, l'Admin center, i collegamenti e l'accesso online si aprono nel **browser predefinito
+di Windows**. *File > Preferenze > Browser* ne sceglie un altro tra quelli installati sul
+computer; per Chrome, Edge, Brave, Vivaldi, Chromium e Firefox si sceglie anche il **profilo**, utile
+quando ogni cliente ha il proprio account Microsoft in un profilo diverso. Se il browser scelto viene
+disinstallato si torna al predefinito e la finestra delle preferenze lo segnala. Anche ogni scheda può
+avere un browser e un profilo suoi (*Scheda > Impostazioni scheda > Browser*), comodo per un profilo per
+cliente; la scelta resta sul computer.
+
+---
+
+## Sviluppatore
+
+*File > Preferenze > Sviluppatore* ha l'interruttore delle funzioni dei **container Docker** (vedi
+«Sviluppo» più sopra). È **spento** di partenza e si applica subito, senza riavvio. È una preferenza
+del computer: non viaggia nell'elenco esportato.
+
+---
+
 ## Lingua e impostazioni regionali
 
-L'applicazione parla **inglese o italiano**, si sceglie da *Strumenti > Impostazioni*. Il primo avvio
+L'applicazione parla **inglese o italiano**, si sceglie da *File > Preferenze*. Il primo avvio
 parte dalla lingua di Windows e la scrive nella configurazione; da lì in poi comanda la tua scelta,
 non la macchina. Su un Windows che non è né inglese né italiano parte in inglese. Il cambio ha
 effetto **al riavvio** — le finestre già costruite non si riscrivono da sole — e la finestra lo dice
@@ -555,6 +593,8 @@ Da leggere prima di agire su un sistema di produzione:
 
 - **Arrestare o riavviare un'istanza di produzione interrompe il servizio** — utenti disconnessi,
   operazioni in corso abortite. Va fatto in una finestra di manutenzione.
+- **Fermare, riavviare o rimuovere un container interrompe tutte le istanze che contiene**, e la
+  rimozione ne cancella anche i dati.
 - **Pubblicare un'estensione modifica la destinazione.** Va provata prima su un'istanza di test o su
   un ambiente sandbox, mai direttamente in produzione.
 - **In locale la modalità ForceSync disinstalla e ripubblica una versione già presente**, e applica
@@ -573,7 +613,7 @@ quali versioni di Business Central, e decidere di conseguenza che cosa curare. N
 istanze, tenant, database, account, società ed estensioni non escono mai dalla macchina, e nemmeno i
 percorsi o il testo dei messaggi d'errore.
 
-Si spegne da *Impostazioni > Privacy*, con effetto immediato. Quello che è in attesa di partire sta
+Si spegne da *Preferenze > Privacy*, con effetto immediato. Quello che è in attesa di partire sta
 in un file di testo semplice dentro il profilo utente, leggibile col Blocco note e cancellabile in
 qualsiasi momento.
 

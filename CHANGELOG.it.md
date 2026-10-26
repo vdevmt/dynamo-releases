@@ -7,6 +7,77 @@ Che cosa cambia per chi usa il programma, dalla più recente. Ogni versione vien
 
 ---
 
+## 1.51.0 — container Docker, impostazioni per scheda e menu riordinati
+
+**Nuove funzioni**
+- **Container Docker di Business Central**: si creano su questo computer o su un host in elenco e si
+  gestiscono le istanze che contengono. Compaiono nella scheda del loro host come `BC [nome del
+  container]`, con le stesse operazioni delle istanze installate (estensioni, sessioni,
+  configurazione, licenza, simboli). Dal menu Sviluppo > Container si creano, avviano, fermano,
+  riavviano e rimuovono; fermare o rimuovere chiede conferma e la rimozione elimina anche i dati del
+  container. Le funzioni sono **spente di partenza**: si abilitano da *File > Preferenze >
+  Sviluppatore*. Finché sono spente il programma non interroga Docker sugli host, e i container già
+  in elenco restano nascosti.
+- **Registro eventi anche per server e container**: mostra gli eventi di Windows di un'istanza OnPrem
+  o di un container (registro Applicazione e canale Admin di Business Central Server) con livello,
+  data e ora, ID, sorgente e messaggio. Si apre sugli ultimi sette giorni; il periodo si cambia e si
+  rilegge con «Cerca», e l'elenco si restringe per livello, registro e testo. Sugli ambienti online
+  non cambia niente.
+- **Impostazioni della scheda**: la prima voce del tasto destro sulla linguetta e del menu «Scheda».
+  «Aspetto» raccoglie etichetta e colore; «Browser» sceglie browser e profilo solo per i
+  collegamenti, il Web client, l'Admin center e l'accesso online di quella scheda («Usa impostazioni
+  globali» è attiva di partenza). La scelta resta sul computer e non viaggia con l'elenco esportato.
+- **Browser per i collegamenti**: in *File > Preferenze > Browser* si sceglie con quale browser aprire
+  il Web client, l'Admin center, i collegamenti e l'accesso online, tra quelli installati; per Chrome,
+  Edge, Brave, Vivaldi, Chromium e Firefox si sceglie anche il profilo. Di partenza si segue il
+  browser predefinito di Windows.
+- **Pubblica da cartella su ambienti online: solo ciò che è più recente**: senza ForceSync, le app
+  della cartella con versione uguale o precedente a quella installata si chiudono subito come
+  «Saltata», con il motivo, senza attendere la risposta di Business Central. Si può puntare la
+  cartella con tutte le app dell'ambiente e aggiornare solo quelle nuove; con ForceSync si invia tutto.
+
+**Miglioramenti**
+- **Apri Web client** si apre direttamente sulla company predefinita, senza finestra: la company si
+  chiede solo la prima volta (o mai, con una company sola) e quella scelta diventa la predefinita.
+  Nell'elenco company una stella segna la predefinita e il nuovo pulsante «Apri» (o il doppio clic
+  sulla riga) entra su un'altra company, rendendola la nuova predefinita.
+- Il **doppio clic su una destinazione** apre il Web client invece della scheda informativa, che resta
+  nel menu e nel tasto destro.
+- **Menu riordinati per oggetto**: «Scheda» raccoglie ciò che riguarda la scheda, «Destinazione»
+  (prima «Environment») ciò che riguarda le righe, e le preferenze stanno in «File». I menu «Stato» e
+  «Strumenti» non ci sono più, e alcune voci hanno cambiato nome: «Impostazioni» è diventata
+  «Preferenze», «Cronologia locale» è diventata «Log applicazione», «Aggiorna destinazioni» è
+  diventata «Aggiorna elenco destinazioni». Le funzioni sono tutte ancora disponibili.
+- **App dipendenti nella pubblicazione**: quando un'app non viene pubblicata, quelle che ne dipendono
+  si tentano comunque (se il prerequisito manca davvero lo segnala Business Central). Nella finestra
+  di pubblicazione, con più app, la nuova casella «Salta le app che dipendono da una non pubblicata»
+  ripristina il salto. Vale per ambienti online e OnPrem.
+- Se Docker non è accessibile, l'elenco dei container lo dice; **Errore e Avviso** hanno colori
+  distinti.
+
+**Correzioni**
+- **Avvia, Arresta e Riavvia non restano più appesi**: durante l'operazione lo stato del servizio si
+  controlla ogni minuto, e se per due controlli di fila risulta fermo (o ancora avviato, per
+  l'arresto) l'operazione si interrompe e la riga della coda si chiude con un messaggio che lo dice.
+- **Ambienti online ricreati o ripristinati**: con lo stesso nome, le operazioni non falliscono più
+  con «The specified company id doesn't exist»; la company da usare si verifica a ogni avvio e si
+  corregge da sola.
+
+**Più prudenza sui sistemi di produzione**
+- Le conferme di creazione, copia, ripristino e cambio della finestra di aggiornamento di un ambiente
+  online partono da «No» e nominano il tenant con il suo identificativo, non solo con l'etichetta
+  della scheda. Le conferme che riguardano un container ne riportano il nome; avviare un'istanza in un
+  container fermo avvisa che si accende il container.
+- «Riprova» chiede di nuovo conferma anche per aggiornamento dei dati, import della licenza,
+  installazione da AppSource e pubblicazioni che tolgono le versioni precedenti.
+- La disinstallazione di un'estensione OnPrem dice che vale per tutti i tenant dell'istanza, e la
+  ripubblicazione della stessa versione (ForceSync) si ferma, senza toccare niente, su un'istanza con
+  più tenant.
+- Altri tipi di file eseguibili nei collegamenti (come `.cpl` e `.msc`) chiedono conferma prima di
+  aprirsi.
+
+---
+
 ## 1.50.0 — linguetta Note, esportazione per schede e cronologia locale con tutti i passaggi
 
 **Nuove funzioni**

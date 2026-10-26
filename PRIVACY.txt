@@ -89,7 +89,7 @@ be sent. You can delete it at any time, with no consequences for the program.
 HOW TO SWITCH IT OFF
 --------------------
 
-Tools > Settings > Privacy, clear the checkbox, Save. It stops immediately.
+File > Preferences > Privacy, clear the checkbox, Save. It stops immediately.
 
 
 WHO RECEIVES IT

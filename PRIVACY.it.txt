@@ -89,7 +89,7 @@ programma.
 COME SI SPEGNE
 --------------
 
-Strumenti > Impostazioni > Privacy, togliere la spunta, Salva. L'effetto è
+File > Preferenze > Privacy, togliere la spunta, Salva. L'effetto è
 immediato.
 
 

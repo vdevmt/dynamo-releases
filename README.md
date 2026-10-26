@@ -27,7 +27,7 @@ outcome of every operation kept in a queue you can read at your own pace.
 | Environment operations (copy, restore, update window) | — | ✔ |
 | Scheduled operations (update window, next update) | — | ✔ |
 | AppSource catalog (install and update marketplace apps) | — | ✔ |
-| Local history of the operations started from this computer | ✔ | ✔ |
+| Application log of the operations started from this computer | ✔ | ✔ |
 
 ![DYNAMO on an on-premises server: the service instances with their status, and the activity queue below](assets/dynamo-demo-onprem.png)
 
@@ -97,7 +97,7 @@ installer for your language, verifies it against the checksum published with it,
 DYNAMO closes so it can replace the files in use, exactly as if you had run the new installer by
 hand.
 
-Whether it checks is set in *Settings > Updates*, "Automatically check for updates" — on by
+Whether it checks is set in *Preferences > Updates*, "Automatically check for updates" — on by
 default, checked at every startup. Turning it off leaves only the on-demand check, the right
 choice on a server where outbound connections are restricted by policy.
 
@@ -109,7 +109,7 @@ choice on a server where outbound connections are restricted by policy.
 Windows 10/11, or Windows Server 2016 or later, x64. The program starts with your own rights and
 does **not** ask for UAC. Administrator rights are needed only for Business Central instances
 installed on that same computer; where they are needed and you do not have them the commands stay
-switched off and the status bar says so, so nothing fails halfway through. *Tools > Restart as
+switched off and the status bar says so, so nothing fails halfway through. *File > Restart as
 administrator* restarts the program with the rights. Working on remote servers or online never
 needs any of this.
 
@@ -131,7 +131,7 @@ The list starts **empty**. If Business Central is installed on the computer itse
 starts with the **localhost** tab and the instances found, and on every start that tab realigns
 itself with the installed ones.
 
-Tabs are created from *Tools > Add tab*, or from the first toolbar button: you type the label and
+Tabs are created from *Tab > Add tab*, or from the first toolbar button: you type the label and
 choose the type.
 
 - **On premises**: give the server name and the Business Central services installed on it are
@@ -173,7 +173,7 @@ encrypted cache in your own Windows profile.
 
 ### Services and status
 
-*Check status* is a **read-only** test: it reports, target by target, whether the service is
+*Check connection* is a **read-only** test: it reports, target by target, whether the service is
 reachable and whether the account is allowed to work on it. Use it first — it changes nothing.
 
 *Start*, *Stop* and *Restart* act on every highlighted row; *Restart* skips what is not running.
@@ -195,15 +195,19 @@ They are disabled on online tabs, where there is no service to command.
   full list or the event log. If a value cannot be read the row says *not available* and why: it
   never shows zero.
 - **Open web client** — opens the environment or the instance in your default browser, on the
-  company you choose, so the Business Central company selection does not appear. The company you
-  picked last on that target comes back selected, at the top of the list with a star; with a single
-  company it opens straight away. On
-  a server the question comes only where the service does not already declare a default company.
+  target's default company, so the Business Central company selection does not appear. It asks
+  which company only the first time, and the one you pick becomes the default; with a single
+  company it opens straight away. On a server that already declares a default company, it opens on that one.
 - **Configuration for VS Code** — produces the configuration to paste into `launch.json` to develop
   against that target, with the values read from the service. From *Active sessions* you also get
   the attach configuration for the highlighted session, ready to use.
-- **Company list** — name, display name and identifier of the companies, copyable.
+- **Company list** — name, display name and identifier of the companies, copyable. A star marks the default company; **Open** enters another company and makes it the default.
 - **Active sessions** — who is connected, and the ability to end a session.
+- **Event log** — on a local instance or a container it shows the instance's Windows events (the
+  Application log and the Business Central Server Admin channel) with level, date and time, ID,
+  source and message. It opens on the last seven days; the period is changed and re-read with
+  *Search*, and the list narrows by level, log and text. On online environments it is the
+  environment's log, described further down. It only reads.
 - **License information** — reads the Business Central license of an on-premises instance, and
   loads a new one.
 
@@ -232,7 +236,14 @@ dependencies declared inside each package. The order is shown before you confirm
 changed** — moving an app before one it depends on warns you but does not stop you, because that
 dependency may already be installed. Each app gets its own row in the queue, with state, duration
 and error, so you can leave the desk and see on your return what went through. If one app fails the
-others go on; only those that depended on it are skipped, because they would fail anyway.
+others go on, including those that depended on it: if the prerequisite is really missing, Business
+Central says so. With the *Skip apps that depend on one that was not published* checkbox of the
+publish window, on the other hand, those that depended on it are skipped.
+
+On an online environment, without ForceSync, the apps in the folder whose version is equal to or
+older than the installed one end at once as *Skipped*, with the reason: you can point at the folder
+holding all of the environment's apps and update only the new ones. With ForceSync everything is
+sent.
 
 Online the installation can also wait for the environment's **update window**, or for its next minor
 or major update. An environment with no update window refuses the first choice, and nothing is sent
@@ -346,6 +357,15 @@ back and what an error looks like, ready to paste into the document or into Post
 installed apps publish on an address of their own are shown too, and every list copies whole, with
 its column headings, into a spreadsheet.
 
+**Docker containers** — the *Development > Container* submenu creates Business Central containers,
+on this computer or on a host in the list, and starts, stops, restarts and removes them. The
+instances they hold appear in their host's tab as `BC [container name]`, with the same operations
+as installed instances: extensions, sessions, configuration, license, symbols and event log.
+Stopping or removing a container asks for confirmation, naming the container and the host, and
+removal also deletes its data. The container functions are **off by default**: turn them on from
+*File > Preferences > Developer*. While they are off the program does not query Docker on the
+hosts, and the containers already in the list stay hidden until you turn them back on.
+
 ---
 
 ## The activity queue
@@ -381,7 +401,7 @@ When a publish to an online environment fails, the reason written by Business Ce
 Two cases have no reason to report — a package over 50 MB, and an environment that cannot report it
 yet — and the job says so instead of leaving you guessing.
 
-*Check status* produces an itemised report: one row per check, with outcome and cause, failed rows
+*Check connection* produces an itemised report: one row per check, with outcome and cause, failed rows
 highlighted.
 
 ### Waiting until the target is ready
@@ -403,12 +423,12 @@ and **who started it** — the account, when the Admin Center records it. A depl
 Code or from inside Business Central has no author on record, and the row says "not recorded"
 rather than guess. A publish of a whole folder waits as a single operation: every app shows the same
 reason and the same countdown, and they start in the confirmed order as soon as the way is clear.
-Each wait is also kept in the local history, with how many times the check was repeated (see *Local
-history*).
+Each wait is also kept in the application log, with how many times the check was repeated (see *Application
+log*).
 
 After half an hour of waiting the row ends *Skipped*, with the reason written, and nothing has been
 touched. A deployment that Business Central left hanging — it never closes an interrupted one — stops
-being waited for after four hours; the limit is set in *Tools > Settings > Execution*, "Stop waiting
+being waited for after four hours; the limit is set in *File > Preferences > Execution*, "Stop waiting
 for a deployment after (hours)", and with 0 it is always waited for.
 
 When it is the wrong row that is waiting, **Start now**, the button at the end of the row, skips the
@@ -431,9 +451,9 @@ of them, and doing them again blindly could create a second environment or act o
 
 ---
 
-## Local history
+## Application log
 
-*Activity > Local history* is the record of the maintenance done **from this computer**. Only what
+*Activity > Application log* is the record of the maintenance done **from this computer**. Only what
 changes an instance or an environment goes in — start, stop and restart, publishing, installing,
 uninstalling, synchronizing, data upgrades, license import, configuration changes, ending a session,
 and creating, copying, renaming, deleting and restoring environments. Looking at a list changes
@@ -453,7 +473,7 @@ sort on a click, and the list narrows by text, outcome and month.
 
 It is not the environment's event log: that is what Business Central recorded on the environment,
 this is what you did from here. It stays on this machine and is never sent anywhere. One file per
-month, the last twelve are kept, and *Tools > Settings > Local history* turns it off. The value of a
+month, the last twelve are kept, and *File > Preferences > Application log* turns it off. The value of a
 configuration key with "Password" or "Secret" in its name is never recorded.
 
 ---
@@ -488,7 +508,7 @@ exception: it cannot be sorted, and always stays in the order the rows were queu
 | Unexpected error details (most recent kept) | `%APPDATA%\Dynamo\errors.log` |
 | Maintenance record for instances and environments (one file per month, last twelve) | `%APPDATA%\Dynamo\history\` |
 
-*Tools > Settings* shows the path of the folder and opens it: that is the folder to copy for a
+*File > Preferences* shows the path of the folder and opens it: that is the folder to copy for a
 backup, or to move the configuration to another machine.
 
 They are **two files on purpose**. The list is exported and shared; the preferences belong to
@@ -497,9 +517,29 @@ away.
 
 ---
 
+## Browser
+
+The web client, the Admin center, links and the online sign-in open in the **Windows default
+browser**. *File > Preferences > Browser* picks another one from those installed on the computer; for
+Chrome, Edge, Brave, Vivaldi, Chromium and Firefox you also pick the **profile**, handy when each
+customer has their own Microsoft account in a different profile. If the chosen browser is later
+uninstalled, the default one is used again and the Preferences window says so. Each tab can also have its
+own browser and profile (*Tab > Tab settings > Browser*), handy for one profile per customer; the choice
+stays on the computer.
+
+---
+
+## Developer
+
+*File > Preferences > Developer* holds the switch for the **Docker container** functions (see
+"Development" above). It is **off** by default and takes effect at once, with no restart. It is a
+preference of the computer: it does not travel in the exported list.
+
+---
+
 ## Language and regional settings
 
-The application speaks **English or Italian**, chosen in *Tools > Settings*. The first run starts from
+The application speaks **English or Italian**, chosen in *File > Preferences*. The first run starts from
 the Windows language and writes it into the configuration; from then on your choice rules, not the
 machine. On a Windows that is neither, it starts in English. The change takes effect at the next
 start — windows already built do not rewrite themselves — and the dialog says so when you confirm.
@@ -535,6 +575,8 @@ Read these before you act on a production system:
 
 - **Stopping or restarting a production instance interrupts the service** — users disconnected,
   running operations aborted. Do it in a maintenance window.
+- **Stopping, restarting or removing a container interrupts every instance it holds**, and removal
+  also deletes its data.
 - **Publishing an extension changes the target.** Try it on a test instance or a sandbox
   environment first, never straight in production.
 - **On premises, the ForceSync mode uninstalls and republishes a version already present**, and
@@ -553,7 +595,7 @@ Business Central versions, can decide what gets improved. Names of servers, inst
 databases, accounts, companies and extensions never leave the machine, nor do paths or the text of
 error messages.
 
-It is switched off in *Settings > Privacy*, and takes effect immediately. What is waiting to be sent
+It is switched off in *Preferences > Privacy*, and takes effect immediately. What is waiting to be sent
 sits in a plain-text file in your user profile that you can read with Notepad and delete at any
 time.
 
