@@ -7,6 +7,62 @@ What changes for whoever uses the program, newest first. Every version is publis
 
 ---
 
+## 1.52.0 — experience profile, multiple selection and app card
+
+**New features**
+- **Experience profile**: *File > Preferences > Profile* chooses the language and how DYNAMO is
+  used — Administrator (all functions), Developer (extensions, containers and symbols) or Service
+  management (status, start, stop and restart, logs and sessions). Features you do not need
+  disappear from menus, the toolbar and windows. It is a convenience chosen by whoever uses the
+  program, not a protection. The installer can preset the computer's profile, and each profile has a
+  short description, under the choice in the installer and in Preferences.
+- **Multiple selection in the extensions list**: select several rows (Ctrl or Shift) and run
+  Install, Uninstall, Update now, Update in window and Upgrade data on all of them at once. A single
+  confirmation lists the extensions, and those left out with the reason. Uninstalling several
+  extensions always keeps their data (to delete data, uninstall one extension at a time) and leaves
+  out any that installed, unselected extensions still need; dependents chosen together are
+  uninstalled first.
+- **App information**: new command in the extensions list (Advanced menu, right-click or
+  double-click on the row) that opens a card with all the details of the extension — name,
+  publisher, version, state, identifiers, synchronization and updates —; on an OnPrem server also
+  the summary, description and addresses (website, help, license, privacy) declared by the app. For
+  apps listed on AppSource it adds the logo, price, rating, categories, description and the
+  publisher's links, with a button to open the app's page. When an update is available, the card has
+  "Update now" and, when opened from the list, "Update in window" buttons: they start the same
+  update as the list, with the same confirmation.
+- **Online sandboxes: Match production env.**: for 72 hours the sandbox uses the database
+  configuration of a production environment, then goes back to its own by itself. The environment
+  restarts, and the tenant can ask for it at most three times a month: the details card shows how
+  many requests are already used and the confirmation repeats it. Administrator profile only.
+- **Links: copy, show and duplicate**: the right-click menu copies the address, shows it as a QR
+  code to scan with your phone ("Show link") and duplicates a link (the new-link window opens with
+  the same settings; nothing is created until you confirm). "Show link" is also available for
+  targets, where it shows the address "Open Web client" would open, and the toolbar has the new
+  **Link** button.
+- **Extensions list: "Not installed" filter**: the state filters are now All · Installed · Not
+  installed; the last one shows extensions that are published but not installed (for example,
+  previous versions to remove).
+
+**Improvements**
+- **AppSource catalog**: the panel below the list is replaced by a full-height grid. Double-clicking
+  an app (or "App information") opens the full card.
+- **Schedule the update**: in the details card of an online environment, the "Change" button next to
+  "Scheduled date" opens the same window; after you confirm, version and date refresh by themselves.
+  Choosing today's date is no longer rejected as "in the past": the update starts in today's update
+  window, or right away if "Start also outside the update window" is ticked.
+- **Companies list**: "Open" opens the Web client on the chosen company without changing the default
+  company already set (it sets it only if the target has none). New right-click item "Set as
+  default". The "Copy ID" button is gone: copy the ID from the right-click menu with "Copy cell
+  value".
+- In the event logs the "Search" button is now called "Refresh".
+
+**Fixes**
+- In *Preferences* the list of sections scrolls, and the last one (Privacy) is no longer cut off.
+- In *Add tab* the label you chose stays on the tab after the connection is set up, instead of
+  reverting to the server or tenant name.
+
+---
+
 ## 1.51.0 — Docker containers, per-tab settings and reorganized menus
 
 **New features**

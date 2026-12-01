@@ -7,6 +7,63 @@ Che cosa cambia per chi usa il programma, dalla più recente. Ogni versione vien
 
 ---
 
+## 1.52.0 — profilo d'esperienza, selezione multipla e scheda delle app
+
+**Nuove funzioni**
+- **Profilo d'esperienza**: in *File > Preferenze > Profilo* si sceglie la lingua e come si usa
+  DYNAMO — Amministratore (tutte le funzioni), Sviluppatore (estensioni, container e simboli) o
+  Gestione servizi (stato, avvio, arresto e riavvio, registri e sessioni). Le funzioni non
+  necessarie spariscono da menu, barra e finestre. È una scelta di comodo di chi usa il programma,
+  non una protezione. L'installazione può preimpostare il profilo del computer, e ogni profilo ha
+  una breve descrizione, sotto la scelta nell'installazione e nelle Preferenze.
+- **Selezione multipla nell'elenco delle estensioni**: si selezionano più righe (Ctrl o Maiusc) e si
+  lanciano in una volta sola Installa, Disinstalla, Aggiorna ora, Aggiorna nella finestra e Aggiorna
+  dati. Una conferma unica elenca le estensioni e quelle escluse, con il motivo. La disinstallazione
+  di più estensioni conserva sempre i dati (per eliminarli si disinstalla un'estensione alla volta) e
+  lascia fuori chi serve ancora a estensioni installate non selezionate; le dipendenti scelte insieme
+  si disinstallano per prime.
+- **Informazioni app**: nuovo comando dell'elenco delle estensioni (menu Avanzate, tasto destro o
+  doppio clic sulla riga) che apre una scheda con tutti i dati dell'estensione — nome, editore,
+  versione, stato, identificativi, sincronizzazione e aggiornamenti —; su un server OnPrem anche il
+  riepilogo, la descrizione e gli indirizzi (sito, guida, licenza, privacy) dichiarati dall'app. Per
+  le app presenti su AppSource aggiunge logo, prezzo, valutazione, categorie, descrizione e
+  collegamenti dell'editore, con il pulsante per aprire la pagina dell'app. Se c'è un aggiornamento
+  disponibile, la scheda ha i pulsanti «Aggiorna ora» e, se aperta dall'elenco, «Aggiorna nella
+  finestra»: lanciano lo stesso aggiornamento dell'elenco, con la stessa conferma.
+- **Sandbox online: Applica config. produzione**: per 72 ore la sandbox usa la configurazione
+  database di un ambiente di produzione, poi torna da sola alla propria. L'ambiente si riavvia, e il
+  tenant può chiederlo al massimo tre volte al mese: la scheda informativa mostra quante richieste
+  sono già state usate e la conferma le riporta. Solo con il profilo Amministratore.
+- **Collegamenti: copia, mostra e duplica**: dal tasto destro si copia l'indirizzo, lo si mostra
+  come QR code da inquadrare con il telefono («Mostra collegamento») e si duplica un collegamento
+  (si apre la finestra del nuovo collegamento con le stesse impostazioni; non si crea niente finché
+  non si conferma). «Mostra collegamento» c'è anche per le destinazioni, dove mostra l'indirizzo che
+  aprirebbe «Apri Web client», e la barra ha il nuovo pulsante **Link**.
+- **Elenco delle estensioni: filtro «Non installate»**: i filtri di stato diventano Tutte ·
+  Installate · Non installate; l'ultimo mostra le estensioni pubblicate ma non installate (ad
+  esempio le versioni precedenti da rimuovere).
+
+**Miglioramenti**
+- **Catalogo AppSource**: la scheda sotto l'elenco lascia il posto a una griglia a tutta altezza. Con
+  il doppio clic su un'app (o con «Informazioni app») si apre la scheda completa.
+- **Pianifica aggiornamento**: nella scheda informativa di un ambiente online il pulsante «Cambia»,
+  accanto alla «Data pianificata», apre la stessa finestra; dopo la conferma versione e data si
+  aggiornano da sole. Scegliendo il giorno di oggi la richiesta non viene più rifiutata perché «nel
+  passato»: l'aggiornamento parte nella finestra di aggiornamento di oggi, oppure subito se si
+  spunta «Avvia anche fuori dalla finestra di aggiornamento».
+- **Elenco delle company**: «Apri» apre il Web client sulla company scelta senza cambiare la company
+  predefinita già impostata (la imposta solo se la destinazione non ne ha una). Nuova voce del tasto
+  destro «Imposta come predefinita». Il pulsante «Copia ID» non c'è più: l'ID si copia dal tasto
+  destro con «Copia valore cella».
+- Nei registri eventi il pulsante «Cerca» si chiama ora «Aggiorna».
+
+**Correzioni**
+- In *Preferenze* l'elenco delle schede scorre e l'ultima (Privacy) non resta più tagliata.
+- In *Aggiungi scheda* l'etichetta scelta resta sulla scheda anche dopo la configurazione della
+  connessione, invece di tornare al nome del server o del tenant.
+
+---
+
 ## 1.51.0 — container Docker, impostazioni per scheda e menu riordinati
 
 **Nuove funzioni**

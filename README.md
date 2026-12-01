@@ -198,15 +198,21 @@ They are disabled on online tabs, where there is no service to command.
   target's default company, so the Business Central company selection does not appear. It asks
   which company only the first time, and the one you pick becomes the default; with a single
   company it opens straight away. On a server that already declares a default company, it opens on that one.
+- **Show link** (the **Link** button in the toolbar) — shows as a QR code the very address *Open web
+  client* would open, so you can continue on your phone.
 - **Configuration for VS Code** — produces the configuration to paste into `launch.json` to develop
   against that target, with the values read from the service. From *Active sessions* you also get
   the attach configuration for the highlighted session, ready to use.
-- **Company list** — name, display name and identifier of the companies, copyable. A star marks the default company; **Open** enters another company and makes it the default.
+- **Company list** — name, display name and identifier of the companies, copyable from the
+  right-click menu with *Copy cell value*. A star marks the default company; **Open** opens the web
+  client on the chosen company without changing the default (it sets it only if the target has
+  none), and *Set as default*, on the right-click menu, changes it right away without opening
+  anything.
 - **Active sessions** — who is connected, and the ability to end a session.
 - **Event log** — on a local instance or a container it shows the instance's Windows events (the
   Application log and the Business Central Server Admin channel) with level, date and time, ID,
   source and message. It opens on the last seven days; the period is changed and re-read with
-  *Search*, and the list narrows by level, log and text. On online environments it is the
+  *Refresh*, and the list narrows by level, log and text. On online environments it is the
   environment's log, described further down. It only reads.
 - **License information** — reads the Business Central license of an on-premises instance, and
   loads a new one.
@@ -215,9 +221,25 @@ They are disabled on online tabs, where there is no service to command.
 
 **Extension management** reads the extensions of the current target and shows them with name,
 publisher, version, state, how they were published and their identifier. It sorts by column and
-filters on three axes that combine: state, publisher and free text. From there you synchronize,
-install, uninstall and unpublish. On premises you also run the **data upgrade** of a new version
-already published, on the extensions that need it — synchronizing it first when required.
+filters on three axes that combine: state (*All*, *Installed*, *Not installed* — the last one shows
+extensions that are published but not installed, for example previous versions to remove),
+publisher and free text. From there you synchronize, install, uninstall and unpublish. On premises
+you also run the **data upgrade** of a new version already published, on the extensions that need
+it — synchronizing it first when required.
+
+**Several rows at once.** With Ctrl or Shift you select several extensions and run *Install*,
+*Uninstall*, *Update now*, *Update in window* and *Upgrade data* on all of them at once. A single
+confirmation lists the extensions, and those left out, each with the reason. Uninstalling several
+extensions always keeps their data and leaves out any that installed, unselected extensions still
+need; dependents chosen together are uninstalled first.
+
+**App information** — from the *Advanced* menu, the right-click menu or a double click on the row —
+opens a card with all the details of the extension: name, publisher, version, state, identifiers,
+synchronization and updates; on a local server also the summary, description and addresses
+(website, help, license, privacy) declared by the app. For apps listed on AppSource it adds the
+logo, price, rating, categories, description and the publisher's links, with a button to open the
+app's page. When an update is available, the card has *Update now* and, when opened from the list,
+*Update in window* buttons: they start the same update as the list, with the same confirmation.
 
 Uninstalling **never deletes data**, on any target type: the command that would erase an
 extension's tables is not reachable from here. On online environments the confirmation first tells
@@ -269,6 +291,18 @@ through the administration center: deployments made from Visual Studio Code and 
 Central are listed too, in date order, and a **Source** column says where each row comes from — those
 recorded by Business Central do not say who started them, when they ended or why they failed.
 
+In an environment's details card, the **Change** button next to *Scheduled date* opens the same
+window as *Schedule the update*; after you confirm, the version and date on the card refresh by
+themselves. Choosing today's date is not rejected as "in the past": the update starts in today's
+update window, or right away if *Start also outside the update window* is ticked.
+
+**Match production env.** (sandboxes only, Administrator profile) makes the sandbox use, for 72
+hours, the database configuration of a production environment; then it goes back to its own by
+itself. The environment restarts, and the tenant can ask for it at most three times a month: the
+details card shows how many requests are already used and the confirmation repeats it. In the queue
+the operation closes at once as *Scheduled* as soon as the service accepts it: there is no outcome
+to wait for.
+
 **Scheduled operations** lists what will run later on its own — per-tenant extensions waiting for
 the update window or the next update, app updates sent to the window, the next environment update —
 and cancels what Business Central allows to be cancelled.
@@ -287,10 +321,11 @@ scheduled**, shows that version, and **Cancel scheduling** removes it.
 highlighted environment, alphabetical, filtered by typing part of the app name or the publisher's —
 with one click on Microsoft or on the publishers the environment already has apps from. Each row
 says who publishes it, the version installed, the version available — what would arrive if you
-pressed the button — and whether the app is installed, not installed or to be updated. For the
-highlighted app you read what the marketplace says about it: what it does, how it is priced, its
-rating, its categories and the links to license terms, privacy policy and support; a double click
-opens the publisher's page. The window says how many apps there are, for which market and when the
+pressed the button — and whether the app is installed, not installed or to be updated. The grid
+fills the whole height of the window; a double click on an app (or *App information*, also on the
+right-click menu) opens the full card, with what the marketplace says about it: what it does, how
+it is priced, its rating, its categories and the links to license terms, privacy policy and
+support. *Open on AppSource* stays on its button, in the row menu and inside the card. The window says how many apps there are, for which market and when the
 list was read, and *Refresh list* reads it again. Apps whose publisher asks to be contacted first stay
 in the list, but cannot be installed from here.
 
@@ -321,6 +356,10 @@ Links can be gathered into **groups**, created from the same *Add* button, so a 
 entries stays readable. A link goes into a group by dragging it onto it or from the right-click menu,
 a group opens and closes on its triangle, and deleting a group does not delete the links it holds.
 Groups travel with the exported list too.
+
+From the right-click menu a link can also be **copied** (its address goes to the clipboard), shown as a
+**QR code** with *Show link* (also the **Link** button in the toolbar, next to *Open*) to open it on a phone, or **duplicated**: the new-link window opens with the same
+description and address already filled in, and nothing is created until you confirm.
 
 ![The links tab of a server: customer portal, documentation, package and backup folders](assets/dynamo-demo-links.png)
 
@@ -534,6 +573,20 @@ stays on the computer.
 *File > Preferences > Developer* holds the switch for the **Docker container** functions (see
 "Development" above). It is **off** by default and takes effect at once, with no restart. It is a
 preference of the computer: it does not travel in the exported list.
+
+---
+
+## Profile
+
+*File > Preferences > Profile* chooses the language and how DYNAMO is used. **Administrator** has
+full access to all functions, including service configuration, the license and online environment
+management. **Developer** covers extension development and deployment, with containers and symbols,
+and excludes configuration editing, license import and destructive operations on online
+environments. **Service management** is monitoring and control of services — status, start, stop and
+restart, logs and user sessions — and excludes extensions, configuration and license. Features you
+do not need disappear from menus, the toolbar and windows. It is a convenience chosen by whoever
+uses the program, not a protection. The installer can preset the computer's profile, and each user
+can change it.
 
 ---
 

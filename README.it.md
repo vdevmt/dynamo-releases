@@ -201,15 +201,20 @@ esecuzione. Sulle schede online sono spenti: non c'è un servizio da comandare.
   predefinita della destinazione, così non compare la selezione company di Business Central. Chiede
   quale company solo la prima volta, e quella scelta diventa la predefinita; con una sola company si
   apre diretto. Su un server che dichiara già una company predefinita, apre su quella.
+- **Mostra collegamento** (il pulsante **Link** della barra) — mostra come QR code lo stesso
+  indirizzo che aprirebbe *Apri web client*, per continuare dal telefono.
 - **Configurazione per VS Code** — produce la configurazione da incollare in `launch.json` per
   sviluppare su quella destinazione, con i valori letti dal servizio. Da *Sessioni attive* si
   ottiene anche la configurazione di tipo attach della sessione evidenziata, pronta all'uso.
-- **Elenco company** — nome, nome visualizzato e identificativo delle company, copiabili. Una stella segna la company predefinita; **Apri** entra su un'altra company e la rende la predefinita.
+- **Elenco company** — nome, nome visualizzato e identificativo delle company, copiabili dal tasto
+  destro con *Copia valore cella*. Una stella segna la company predefinita; **Apri** apre il web
+  client sulla company scelta senza cambiare la predefinita (la imposta solo se la destinazione non
+  ne ha una), e *Imposta come predefinita*, dal tasto destro, la cambia subito senza aprire niente.
 - **Sessioni attive** — chi è collegato, con la possibilità di chiudere una sessione.
 - **Registro eventi** — su un'istanza locale o su un container mostra gli eventi di Windows
   dell'istanza (registro Applicazione e canale Admin di Business Central Server) con livello, data e
   ora, ID, sorgente e messaggio. Si apre sugli ultimi sette giorni; il periodo si cambia e si rilegge
-  con *Cerca*, e l'elenco si restringe per livello, registro e testo. Sugli ambienti online è il
+  con *Aggiorna*, e l'elenco si restringe per livello, registro e testo. Sugli ambienti online è il
   registro dell'ambiente, descritto più sotto. Legge soltanto.
 - **Informazioni licenza** — legge la licenza Business Central di un'istanza locale e ne carica una
   nuova.
@@ -218,10 +223,26 @@ esecuzione. Sulle schede online sono spenti: non c'è un servizio da comandare.
 
 **Gestione estensioni** legge le estensioni della destinazione corrente e le mostra con nome,
 publisher, versione, stato, come sono state pubblicate e identificativo. Si ordina per colonna e si
-filtra su tre assi che si combinano: stato, publisher e testo libero. Da lì si sincronizza, si
-installa, si disinstalla e si annulla la pubblicazione. In locale si lancia anche l'**aggiornamento dei
-dati** di una versione nuova già pubblicata, sulle estensioni che lo richiedono — sincronizzandola prima
-quando serve.
+filtra su tre assi che si combinano: stato (*Tutte*, *Installate*, *Non installate* — l'ultimo mostra
+le estensioni pubblicate ma non installate, ad esempio le versioni precedenti da rimuovere), publisher
+e testo libero. Da lì si sincronizza, si installa, si disinstalla e si annulla la pubblicazione. In
+locale si lancia anche l'**aggiornamento dei dati** di una versione nuova già pubblicata, sulle
+estensioni che lo richiedono — sincronizzandola prima quando serve.
+
+**Più righe insieme.** Con Ctrl o Maiusc si selezionano più estensioni e si lanciano in una volta
+sola *Installa*, *Disinstalla*, *Aggiorna ora*, *Aggiorna nella finestra* e *Aggiorna dati*. Una
+conferma unica elenca le estensioni e quelle escluse, ciascuna con il motivo. La disinstallazione di
+più estensioni conserva sempre i dati e lascia fuori chi serve ancora a estensioni installate non
+selezionate; le dipendenti scelte insieme si disinstallano per prime.
+
+**Informazioni app** — dal menu *Avanzate*, dal tasto destro o con un doppio clic sulla riga — apre una
+scheda con tutti i dati dell'estensione: nome, editore, versione, stato, identificativi,
+sincronizzazione e aggiornamenti; su un server locale anche il riepilogo, la descrizione e gli
+indirizzi (sito, guida, licenza, privacy) dichiarati dall'app. Per le app presenti su AppSource
+aggiunge logo, prezzo, valutazione, categorie, descrizione e collegamenti dell'editore, con il
+pulsante per aprire la pagina dell'app. Se c'è un aggiornamento disponibile, la scheda ha i
+pulsanti *Aggiorna ora* e, se aperta dall'elenco, *Aggiorna nella finestra*: lanciano lo stesso
+aggiornamento dell'elenco, con la stessa conferma.
 
 La disinstallazione **non cancella mai i dati**, su nessun tipo di destinazione: il comando che
 cancellerebbe le tabelle dell'estensione non è raggiungibile da qui. Sugli ambienti online la
@@ -275,6 +296,18 @@ ci sono anche le distribuzioni fatte da Visual Studio Code e da dentro Business 
 di data, e una colonna **Origine** dice da dove viene ogni riga — quelle registrate da Business
 Central non dicono chi le ha avviate, quando sono finite né perché sono fallite.
 
+Nella scheda dei dettagli di un ambiente, il pulsante **Cambia** accanto alla *Data pianificata* apre
+la stessa finestra di *Pianifica aggiornamento*; dopo la conferma versione e data della scheda si
+aggiornano da sole. Scegliendo il giorno di oggi la richiesta non viene rifiutata perché «nel
+passato»: l'aggiornamento parte nella finestra di aggiornamento di oggi, oppure subito se si spunta
+*Avvia anche fuori dalla finestra di aggiornamento*.
+
+**Applica config. produzione** (solo sulle sandbox, profilo Amministratore) fa usare alla sandbox, per
+72 ore, la configurazione database di un ambiente di produzione; poi torna da sola alla propria.
+L'ambiente si riavvia, e il tenant può chiederlo al massimo tre volte al mese: la scheda dei dettagli
+mostra quante richieste sono già state usate e la conferma le riporta. Nella coda l'operazione si
+chiude subito come *Programmata* appena il servizio la accetta: non c'è un esito da attendere.
+
 **Operazioni pianificate** elenca ciò che partirà più tardi da solo — le estensioni per tenant in
 attesa della finestra di aggiornamento o del prossimo aggiornamento, gli aggiornamenti di app
 mandati nella finestra, il prossimo aggiornamento dell'ambiente — e annulla ciò che Business Central
@@ -294,10 +327,12 @@ quella versione, e **Annulla pianificazione** la toglie.
 mercato dell'ambiente evidenziato, in ordine alfabetico, che si filtrano scrivendo parte del nome
 dell'app o di quello dell'editore — con un clic su Microsoft o sugli editori di cui l'ambiente ha già
 delle app. Ogni riga dice chi la pubblica, la versione installata, la versione disponibile — quella
-che arriverebbe premendo il pulsante — e se l'app è installata, non installata o da aggiornare. Di
-quella evidenziata si legge quello che il marketplace ne dice: a cosa serve, com'è messa a prezzo, la
-valutazione, le categorie e i collegamenti a condizioni di licenza, informativa sulla privacy e
-supporto; con un doppio clic si apre la pagina dell'editore. La finestra dice quante app sono, per
+che arriverebbe premendo il pulsante — e se l'app è installata, non installata o da aggiornare. La
+griglia occupa tutta l'altezza della finestra; con un doppio clic su un'app (o con *Informazioni app*,
+anche dal tasto destro) si apre la scheda completa, con quello che il marketplace ne dice: a cosa
+serve, com'è messa a prezzo, la valutazione, le categorie e i collegamenti a condizioni di licenza,
+informativa sulla privacy e supporto. *Apri su AppSource* resta nel suo pulsante, nel menu della riga
+e dentro la scheda. La finestra dice quante app sono, per
 quale mercato e a che ora l'elenco è stato letto, e *Aggiorna elenco* lo rilegge. Le app per cui
 l'editore chiede di essere contattato prima restano in elenco, ma da qui non si installano.
 
@@ -330,6 +365,11 @@ I collegamenti si possono raccogliere in **gruppi**, creati dallo stesso pulsant
 scheda con venti voci resta leggibile. Un collegamento entra in un gruppo trascinandocelo sopra o dal
 menu del tasto destro, un gruppo si apre e si chiude con il triangolino, ed eliminare un gruppo non
 elimina i collegamenti che contiene. Anche i gruppi viaggiano con l'elenco esportato.
+
+Dal menu del tasto destro un collegamento si può anche **copiare** (l'indirizzo finisce negli appunti),
+mostrare come **QR code** con *Mostra collegamento* (anche il pulsante **Link** della barra, accanto ad *Apri*) per aprirlo dal telefono, oppure **duplicare**: si apre la finestra del
+nuovo collegamento con descrizione e indirizzo già scritti, e non si crea niente finché non si
+conferma.
 
 ![La linguetta dei collegamenti di un server: portale del cliente, documentazione, cartelle dei pacchetti e dei backup](assets/dynamo-demo-links.png)
 
@@ -550,6 +590,20 @@ cliente; la scelta resta sul computer.
 *File > Preferenze > Sviluppatore* ha l'interruttore delle funzioni dei **container Docker** (vedi
 «Sviluppo» più sopra). È **spento** di partenza e si applica subito, senza riavvio. È una preferenza
 del computer: non viaggia nell'elenco esportato.
+
+---
+
+## Profilo
+
+*File > Preferenze > Profilo* sceglie la lingua e come si usa DYNAMO. **Amministratore** ha accesso
+completo a tutte le funzioni, comprese la configurazione dei servizi, la licenza e la gestione degli
+ambienti online. **Sviluppatore** copre sviluppo e distribuzione delle estensioni, con container e
+simboli, ed esclude la modifica della configurazione, l'importazione della licenza e le operazioni
+distruttive sugli ambienti online. **Gestione servizi** è monitoraggio e controllo dei servizi — stato,
+avvio, arresto e riavvio, registri e sessioni utente — ed esclude estensioni, configurazione e licenza.
+Le funzioni non necessarie spariscono da menu, barra e finestre. È una scelta di comodo di chi usa il
+programma, non una protezione. L'installazione può preimpostare il profilo del computer, e ogni
+utente può cambiarlo.
 
 ---
 
